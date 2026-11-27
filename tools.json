@@ -13,7 +13,7 @@
     },
     {
         "repo": "dhis2-utils/tool-dq-helper",
-        "name": "DQ Metrics Configuration Tool"
+        "name": "Data Quality Configuration Tool"
     },
     {
         "repo": "dhis2-utils/tool-group-set-manager",
