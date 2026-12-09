@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:48:37.680Z",
+  "generated_at": "2026-12-09T15:44:57.942Z",
   "tools": [
     {
       "repo": "dhis2-utils/tool-box",
@@ -94,11 +94,11 @@
     {
       "repo": "dhis2-utils/tool-user-role-aggregator",
       "name": "User Admin Role Aggregator",
-      "version": "1.1.0",
-      "tag": "v1.1.0",
-      "published_at": "2026-10-23T10:05:53Z",
-      "download_url": "https://github.com/dhis2-utils/tool-user-role-aggregator/releases/download/v1.1.0/tool-user-role-aggregator-1.1.0.zip",
-      "release_url": "https://github.com/dhis2-utils/tool-user-role-aggregator/releases/tag/v1.1.0"
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "published_at": "2026-12-08T13:54:03Z",
+      "download_url": "https://github.com/dhis2-utils/tool-user-role-aggregator/releases/download/v1.2.0/tool-user-role-aggregator-1.2.0.zip",
+      "release_url": "https://github.com/dhis2-utils/tool-user-role-aggregator/releases/tag/v1.2.0"
     },
     {
       "repo": "dhis2-utils/tool-whitespace-remover",
