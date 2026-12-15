@@ -16,8 +16,8 @@ onlyBuiltDependencies:
     - core-js-pure
     - esbuild
 
-# The repo is developed on macOS and inside a Linux sandbox from the same
-# checkout; install native binaries for both.
+# Install native binaries for macOS and Linux, so one checkout works on both
+# (for example a macOS host and a Linux container).
 supportedArchitectures:
     os: [darwin, linux]
     cpu: [arm64, x64]
