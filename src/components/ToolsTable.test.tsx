@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { formatDate, ToolsTable } from './ToolsTable'
-import { ToolRow } from '@/types'
+import type { ToolRow } from '@/types'
 
 const row = (overrides: Partial<ToolRow>): ToolRow => ({
     repo: 'dhis2/tool-x',
@@ -104,7 +104,9 @@ describe('ToolsTable', () => {
             <ToolsTable
                 rows={[
                     row({
+                        // oxlint-disable-next-line no-script-url -- the URL the table must refuse to link
                         downloadUrl: 'javascript:alert(1)',
+                        // oxlint-disable-next-line no-script-url -- the URL the table must refuse to link
                         releaseUrl: 'javascript:alert(2)',
                     }),
                 ]}

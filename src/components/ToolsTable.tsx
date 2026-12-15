@@ -10,7 +10,7 @@ import {
 } from '@dhis2/ui'
 import React from 'react'
 import classes from './ToolsTable.module.css'
-import { ToolRow, ToolStatus } from '@/types'
+import type { ToolRow, ToolStatus } from '@/types'
 
 export const formatDate = (iso: string | null): string => {
     if (iso === null || Number.isNaN(Date.parse(iso))) {
@@ -43,6 +43,11 @@ const StatusTag = ({ status }: { status: ToolStatus }) => {
             return <Tag dataTest="tool-status">{i18n.t('No release yet')}</Tag>
         case 'unknown':
             return <Tag dataTest="tool-status">{i18n.t('Unknown')}</Tag>
+        default: {
+            // TypeScript fails here if a ToolStatus has no case above.
+            const unhandled: never = status
+            return unhandled
+        }
     }
 }
 

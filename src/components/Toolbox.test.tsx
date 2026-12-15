@@ -21,11 +21,11 @@ const index = {
 }
 
 const responseWith = (status: number, body: unknown) =>
-    ({
+    Promise.resolve({
         ok: status >= 200 && status < 300,
         status,
-        json: async () => body,
-    }) as Response
+        json: () => Promise.resolve(body),
+    } as Response)
 
 const superuser = { authorities: ['ALL'] }
 const apps = [{ name: 'DHIS2 Admin Toolbox', version: '0.1.4' }]
@@ -43,7 +43,7 @@ describe('Toolbox', () => {
     })
 
     it('shows a loader, then the table with the index timestamp', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, index)
         ) as unknown as typeof fetch
         renderWithProviders(<Toolbox />, { apps, me: superuser })
@@ -63,7 +63,7 @@ describe('Toolbox', () => {
 
     it('warns when the index has not been updated for days, and still shows the table', async () => {
         const stale = { ...index, generated_at: '2026-01-01T03:00:00Z' }
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, stale)
         ) as unknown as typeof fetch
         renderWithProviders(<Toolbox />, { apps, me: superuser })
@@ -74,7 +74,7 @@ describe('Toolbox', () => {
     })
 
     it('shows only an error notice naming the URL when the index cannot be loaded', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(500, {})
         ) as unknown as typeof fetch
         renderWithProviders(<Toolbox />, { apps, me: superuser })
@@ -95,7 +95,7 @@ describe('Toolbox', () => {
     })
 
     it('still renders the table with a warning when installed apps cannot be read', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, index)
         ) as unknown as typeof fetch
         const failingApps = () => {
@@ -109,7 +109,7 @@ describe('Toolbox', () => {
     })
 
     it('warns a user without the ALL authority', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, index)
         ) as unknown as typeof fetch
         renderWithProviders(<Toolbox />, {
@@ -123,7 +123,7 @@ describe('Toolbox', () => {
     })
 
     it('does not warn when the current user cannot be read', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, index)
         ) as unknown as typeof fetch
         const failingMe = () => {

@@ -18,7 +18,7 @@ export const createTestWrapper = (data: CustomData = {}) => {
         // TanStack's console.error so a green suite has no red output.
         logger: { log: () => {}, warn: () => {}, error: () => {} },
     })
-    return ({ children }: { children: React.ReactNode }) => (
+    const TestWrapper = ({ children }: { children: React.ReactNode }) => (
         <Provider
             config={{ baseUrl: 'http://localhost:8080', apiVersion: 42 }}
             userInfo={undefined}
@@ -33,6 +33,7 @@ export const createTestWrapper = (data: CustomData = {}) => {
             </CustomDataProvider>
         </Provider>
     )
+    return TestWrapper
 }
 
 export const renderWithProviders = (

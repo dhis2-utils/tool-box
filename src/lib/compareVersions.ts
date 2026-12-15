@@ -12,7 +12,7 @@ const parseVersion = (version: string): ParsedVersion => {
     const main = dashIndex === -1 ? cleaned : cleaned.slice(0, dashIndex)
     const prerelease = dashIndex === -1 ? null : cleaned.slice(dashIndex + 1)
     const parts = main.split('.').map((part) => {
-        const parsed = parseInt(part, 10)
+        const parsed = Number.parseInt(part, 10)
         return Number.isNaN(parsed) ? 0 : parsed
     })
     return { parts, prerelease }

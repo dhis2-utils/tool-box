@@ -1,5 +1,5 @@
 import { mergeTools } from './mergeTools'
-import { ReleaseIndex, ToolRelease } from '@/types'
+import type { ReleaseIndex, ToolRelease } from '@/types'
 
 const tool = (overrides: Partial<ToolRelease>): ToolRelease => ({
     repo: 'dhis2/tool-x',

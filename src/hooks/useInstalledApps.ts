@@ -1,4 +1,4 @@
-import { InstalledApp } from '@/types'
+import type { InstalledApp } from '@/types'
 import { useApiDataQuery } from '@/utils/useApiDataQuery'
 
 // DHIS2 returns only the apps the current user may open (ALL or the app's

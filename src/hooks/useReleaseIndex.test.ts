@@ -20,15 +20,15 @@ const validIndex = {
 }
 
 const responseWith = (status: number, body: unknown) =>
-    ({
+    Promise.resolve({
         ok: status >= 200 && status < 300,
         status,
-        json: async () => body,
-    }) as Response
+        json: () => Promise.resolve(body),
+    } as Response)
 
 describe('fetchReleaseIndex', () => {
     it('returns the parsed index on success', async () => {
-        const fetchImpl = jest.fn(async () => responseWith(200, validIndex))
+        const fetchImpl = jest.fn(() => responseWith(200, validIndex))
         await expect(
             fetchReleaseIndex('https://x/releases.json', fetchImpl)
         ).resolves.toEqual(validIndex)
@@ -39,23 +39,21 @@ describe('fetchReleaseIndex', () => {
     })
 
     it('throws on a non-2xx response', async () => {
-        const fetchImpl = jest.fn(async () => responseWith(503, {}))
+        const fetchImpl = jest.fn(() => responseWith(503, {}))
         await expect(
             fetchReleaseIndex('https://x/releases.json', fetchImpl)
         ).rejects.toThrow('HTTP 503')
     })
 
     it('throws when the body is not a release index', async () => {
-        const fetchImpl = jest.fn(async () =>
-            responseWith(200, { hello: 'world' })
-        )
+        const fetchImpl = jest.fn(() => responseWith(200, { hello: 'world' }))
         await expect(
             fetchReleaseIndex('https://x/releases.json', fetchImpl)
         ).rejects.toThrow('Unexpected index format')
     })
 
     it('throws when a tool entry is missing required fields', async () => {
-        const fetchImpl = jest.fn(async () =>
+        const fetchImpl = jest.fn(() =>
             responseWith(200, {
                 generated_at: '2026-09-22T03:00:12Z',
                 tools: [{ repo: 'x' }],
@@ -73,7 +71,7 @@ describe('useReleaseIndex', () => {
     })
 
     it('exposes the index through TanStack Query', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(200, validIndex)
         ) as unknown as typeof fetch
         const { result } = renderHook(() => useReleaseIndex(), {
@@ -84,7 +82,7 @@ describe('useReleaseIndex', () => {
     })
 
     it('reports an error when the fetch fails', async () => {
-        global.fetch = jest.fn(async () =>
+        global.fetch = jest.fn(() =>
             responseWith(500, {})
         ) as unknown as typeof fetch
         const { result } = renderHook(() => useReleaseIndex(), {

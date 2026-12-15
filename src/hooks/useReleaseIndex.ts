@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { RELEASE_INDEX_URL } from '@/config'
-import { ReleaseIndex } from '@/types'
+import type { ReleaseIndex } from '@/types'
 
 const isReleaseIndex = (value: unknown): value is ReleaseIndex => {
     if (typeof value !== 'object' || value === null) {

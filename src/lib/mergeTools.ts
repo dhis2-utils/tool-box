@@ -1,5 +1,5 @@
 import { compareVersions } from '@/lib/compareVersions'
-import {
+import type {
     InstalledApp,
     ReleaseIndex,
     ToolRelease,
