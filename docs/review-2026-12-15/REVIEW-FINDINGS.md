@@ -12,10 +12,11 @@ The app code is small, typed and well tested. Nothing in it is broken. The work 
 conformance: the lint setup moved from ESLint and Prettier to Ultracite on Oxlint and Oxfmt,
 the author string now matches NAMING.md, the e2e README now meets TESTING.md, agent working
 notes that named team-internal tooling were removed, and user documentation was added in
-`docs/user/`. One design change is recommended but not made: match installed apps on the app
-key instead of the display name (M1).
+`docs/user/`. One design change followed on 16 December, after a decision: installed apps are
+now matched on the app key, with the display name as a fallback (M1). The branch is released
+as 1.1.1.
 
-The e2e suite ran on 16 December 2026 against a bundle built from this branch: 5/5 on
+The e2e suite ran on 16 December 2026 against the 1.1.1 bundle, with M1 included: 5/5 on
 2.40.12, 2.41.11, 2.42.7.1 and 2.43.3 (see `UI-TEST-RESULTS.md`). The manual browser checks
 (links, author and icon in App Management, console, user documentation) have not run yet.
 
@@ -46,6 +47,8 @@ None.
   `app.key === tool.repo.split('/')[1]`, falling back to the name for older installs whose
   key still differs. Update the README ("Adding or moving a tool") and the limitation in
   `docs/user/tool-box.md`. This changes product behaviour, so it was left for a decision.
+- **Status**: fixed in 1.1.1 (`src/lib/mergeTools.ts`, with unit tests). The e2e oracle in
+  `e2e/test_toolbox.py` uses the same order: key first, then name.
 
 ### LOW
 

@@ -1,9 +1,11 @@
 # UI test results, 16 December 2026
 
-The e2e suite (`e2e/run.sh`, contract version 1) ran against a bundle built from the
-`chore/conventions-review` branch (`tool-box-1.1.0.zip`). Each version ran on a fresh test
-instance with the Sierra Leone demo database for that version, as a user with the ALL
-authority. The release index was the live one, generated 15 December 2026.
+The e2e suite (`e2e/run.sh`, contract version 1) ran against the 1.1.1 bundle
+(`tool-box-1.1.1.zip`), built from the `chore/conventions-review` branch with the M1 change
+included. Each version ran on a fresh test instance with the Sierra Leone demo database for
+that version, as a user with the ALL authority. The release index was the live one, generated
+16 December 2026. An earlier round on the same day, with the 1.1.0 bundle before M1, also
+passed 5/5 on all four versions.
 
 | Flow                | 2.40.12 | 2.41.11 | 2.42.7.1 | 2.43.3 |
 | ------------------- | ------- | ------- | -------- | ------ |
@@ -15,19 +17,23 @@ authority. The release index was the live one, generated 15 December 2026.
 
 | Version  | Database                          | Result | Duration |
 | -------- | --------------------------------- | ------ | -------- |
-| 2.40.12  | Sierra Leone demo database, 2.40  | 5/5    | 12 s     |
-| 2.41.11  | Sierra Leone demo database, 2.41  | 5/5    | 12 s     |
-| 2.42.7.1 | Sierra Leone demo database, 2.42  | 5/5    | 13 s     |
-| 2.43.3   | Sierra Leone demo database, 2.43  | 5/5    | 14 s     |
+| 2.40.12  | Sierra Leone demo database, 2.40  | 5/5    | 17 s     |
+| 2.41.11  | Sierra Leone demo database, 2.41  | 5/5    | 16 s     |
+| 2.42.7.1 | Sierra Leone demo database, 2.42  | 5/5    | 14 s     |
+| 2.43.3   | Sierra Leone demo database, 2.43  | 5/5    | 18 s     |
 
 After every run, `GET /api/dataStore/e2e-state/tool-box` returned 404 and no `E2E` user role
 was left on the instance.
 
 ## Notes on the runs
 
-- On 2.40, the first run failed `limited-user` with `Connection reset by peer` from an API
-  call. Tomcat had not restarted. The re-run passed 5/5, so this was a network problem, not
-  the app.
+- The runs cover both ways of matching an installed app. The toolbox matches on its app key
+  (`tool-box`). Job Status Tool 0.2.0 and Dashboard Pruner Tool 0.1.7 have no `short_name` in
+  their manifests, so DHIS2 derives other keys, and they match through the display-name
+  fallback.
+- In the 1.1.0 round, the first 2.40 run failed `limited-user` with `Connection reset by
+  peer` from an API call. Tomcat had not restarted, and the re-run passed 5/5, so this was a
+  network problem, not the app.
 - The fixture downloads in `test_toolbox.py` use `urllib.request.urlopen(...).read()`. Behind a
   proxy that cuts responses short, setup stops with `IncompleteRead` and exit code 2. This is
   correct contract behaviour, but a retry on download would make the suite more tolerant.
@@ -36,7 +42,7 @@ was left on the instance.
 
 The screenshots were read, not only the pass results. On every version the admin table shows
 12 tools sorted by name, an **Index updated** line, no out-of-date notice, **Up to date** for
-the toolbox (1.1.0) and **Update available** for Job Status Tool 0.2.0 and Dashboard Pruner
+the toolbox (1.1.1 installed, 1.1.0 the latest in the index) and **Update available** for Job Status Tool 0.2.0 and Dashboard Pruner
 Tool 0.1.7.
 
 | Version | Admin table                               |
