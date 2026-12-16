@@ -17,6 +17,8 @@ export interface ReleaseIndex {
 
 /** The subset of GET /api/apps that this app reads. */
 export interface InstalledApp {
+    /** The app key, from the manifest short_name; the repo name for current releases. */
+    key: string
     name: string
     version: string
 }

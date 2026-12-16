@@ -69,5 +69,5 @@ DHIS2 replaces the installed version with the new one. Read the **Upgrading** se
 
 - The toolbox cannot install or update tools. Download the `.zip` file and upload it in the **App Management** app.
 - DHIS2 only lists the apps that you have access to. Without the `ALL` authority, tools that you cannot open show as **Not installed**.
-- The toolbox matches installed apps to tools by their display name. A tool that is installed at an old release with a different name shows as **Not installed**. This applies to some 0.x releases from before the tools were renamed.
+- The toolbox finds an installed tool by its app key, and otherwise by its display name. A tool installed at an old release with both a different key and a different name shows as **Not installed**. This can apply to some 0.x releases.
 - The list of releases is updated once a day. A new release can take up to a day to show.

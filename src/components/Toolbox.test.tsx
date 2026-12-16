@@ -28,7 +28,9 @@ const responseWith = (status: number, body: unknown) =>
     } as Response)
 
 const superuser = { authorities: ['ALL'] }
-const apps = [{ name: 'DHIS2 Admin Toolbox', version: '0.1.4' }]
+const apps = [
+    { key: 'tool-box', name: 'DHIS2 Admin Toolbox', version: '0.1.4' },
+]
 
 describe('Toolbox', () => {
     let originalFetch: typeof fetch

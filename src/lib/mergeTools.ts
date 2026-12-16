@@ -26,6 +26,26 @@ const statusFor = (
     return installedIsOlder ? 'update-available' : 'up-to-date'
 }
 
+const repoName = (repo: string): string => repo.split('/')[1] ?? repo
+
+/**
+ * Finds the installed app for a tool. The app key is the repo name and never
+ * changes (reference-tool-conventions, NAMING.md), so it is tried first. Older
+ * releases may have another key; for those, fall back to a case-insensitive
+ * match on the display name.
+ */
+const findInstalled = (
+    tool: ToolRelease,
+    installedApps: InstalledApp[]
+): InstalledApp | undefined => {
+    const key = repoName(tool.repo)
+    const name = tool.name.toLowerCase()
+    return (
+        installedApps.find((app) => app.key === key) ??
+        installedApps.find((app) => app.name.toLowerCase() === name)
+    )
+}
+
 /**
  * Joins the published release index with the apps installed on this
  * instance. `installedApps` is undefined when /api/apps could not be read;
@@ -41,11 +61,10 @@ export const mergeTools = (
             a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
         )
         .map((tool) => {
-            // DHIS2 reports the manifest name; tools.json carries the same
-            // name, so a case-insensitive match is the join key.
-            const installed = installedApps?.find(
-                (app) => app.name.toLowerCase() === tool.name.toLowerCase()
-            )
+            const installed =
+                installedApps === undefined
+                    ? undefined
+                    : findInstalled(tool, installedApps)
             return {
                 repo: tool.repo,
                 name: tool.name,

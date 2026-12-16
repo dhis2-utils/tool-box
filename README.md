@@ -38,8 +38,10 @@ to the old app URL stop working.
 
 ## Adding or moving a tool
 
-Edit [`tools.json`](tools.json). Each entry has the GitHub `repo` and the app's exact
-manifest `name` (that is how installed apps are matched). Pushing the change to `main`
+Edit [`tools.json`](tools.json). Each entry has the GitHub `repo` and the app's display
+`name`. Installed apps are matched on the app key, which is the repo name. The display name
+is the fallback for older releases whose key differs, so keep it equal to the manifest
+`name`. Pushing the change to `main`
 rebuilds the index. When the repositories move to another organisation, update the `repo`
 values here and `RELEASE_INDEX_URL` in `src/config.ts`.
 

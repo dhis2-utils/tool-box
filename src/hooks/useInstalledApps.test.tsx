@@ -4,7 +4,9 @@ import { createTestWrapper } from '@/test-utils/renderWithProviders'
 
 describe('useInstalledApps', () => {
     it('returns the apps list', async () => {
-        const apps = [{ name: 'DHIS2 Admin Toolbox', version: '0.1.5' }]
+        const apps = [
+            { key: 'tool-box', name: 'DHIS2 Admin Toolbox', version: '0.1.5' },
+        ]
         const { result } = renderHook(() => useInstalledApps(), {
             wrapper: createTestWrapper({ apps }),
         })
