@@ -20,7 +20,7 @@ pip install -r e2e/requirements.txt && playwright install chromium
 pnpm build
 mkdir -p /tmp/out
 DHIS2_URL=http://localhost:8080 DHIS2_USER=admin DHIS2_PASS=district \
-RESULTS_DIR=/tmp/out APP_ZIP=$PWD/build/bundle/tool-box-1.1.0.zip \
+RESULTS_DIR=/tmp/out APP_ZIP=$PWD/build/bundle/tool-box-1.1.1.zip \
   e2e/run.sh
 ```
 

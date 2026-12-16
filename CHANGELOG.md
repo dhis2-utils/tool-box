@@ -4,8 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
 ### Changed
 
+- Find installed tools by their app key, which is the repo name, and fall back to the display name for older releases. A tool that is renamed in `tools.json` no longer shows as **Not installed**.
 - List Tracker Validation Tool (`tool-tracker-validation-generator`).
 - App Management shows the author as "HISP Centre - University of Oslo", the same as the other tools.
 
