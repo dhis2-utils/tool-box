@@ -15,9 +15,9 @@ notes that named team-internal tooling were removed, and user documentation was 
 `docs/user/`. One design change is recommended but not made: match installed apps on the app
 key instead of the display name (M1).
 
-No functional test ran in this review: no DHIS2 instance was available in the session. The
-code changes are behaviour-neutral refactors that the unit tests cover (see "Changes made"),
-but run `e2e/run.sh` on 2.40 to 2.43 before the next release.
+The e2e suite ran on 16 December 2026 against a bundle built from this branch: 5/5 on
+2.40.12, 2.41.11, 2.42.7.1 and 2.43.3 (see `UI-TEST-RESULTS.md`). The manual browser checks
+(links, author and icon in App Management, console, user documentation) have not run yet.
 
 Checks on the final tree: `pnpm lint` (Ultracite), `pnpm exec ultracite doctor` (8 passed),
 `pnpm typecheck`, `pnpm test` (48 passed), `pnpm test:index` (9 passed) and `pnpm build` all
@@ -133,6 +133,7 @@ Found while adopting the lint template; worth folding back into LINTING.md:
 
 ## Environment gaps
 
-No DHIS2 instance was available in this session, so no functional or multi-version test ran
-and nothing persistent was changed on any instance. The previous review
-(`docs/review-2026-09-23/`) covers 2.40 to 2.43 for 1.0.0.
+No DHIS2 instance was available when this review was written. The e2e suite ran the next
+day on fresh test instances for 2.40 to 2.43 (`UI-TEST-RESULTS.md`). The manual browser checks
+still need a person: links, the author and icon in App Management, the browser console, and
+the user documentation against the screen.
