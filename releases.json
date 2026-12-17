@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T05:45:24.426Z",
+  "generated_at": "2026-12-17T09:03:02.758Z",
   "tools": [
     {
       "repo": "dhis2-utils/tool-box",
       "name": "DHIS2 Admin Toolbox",
-      "version": "1.1.0",
-      "tag": "v1.1.0",
-      "published_at": "2026-10-04T14:47:03Z",
-      "download_url": "https://github.com/dhis2-utils/tool-box/releases/download/v1.1.0/tool-box-1.1.0.zip",
-      "release_url": "https://github.com/dhis2-utils/tool-box/releases/tag/v1.1.0"
+      "version": "1.1.1",
+      "tag": "v1.1.1",
+      "published_at": "2026-12-17T05:46:01Z",
+      "download_url": "https://github.com/dhis2-utils/tool-box/releases/download/v1.1.1/tool-box-1.1.1.zip",
+      "release_url": "https://github.com/dhis2-utils/tool-box/releases/tag/v1.1.1"
     },
     {
       "repo": "dhis2-utils/tool-dashboard-pruner",
