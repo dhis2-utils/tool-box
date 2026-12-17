@@ -7,6 +7,9 @@
 > [!WARNING]
 > These tools are intended for system administrators, not end users. They are available as DHIS2 apps but have not been through the same testing as core apps. Use with care and always try them in a development environment first.
 
+Lists the DHIS2 admin tools, their latest releases, and the versions installed on a DHIS2
+instance. User documentation: [`docs/user/`](docs/user/tool-box.md).
+
 ## How it works
 
 The app reads one static file, the release index, published at
@@ -23,13 +26,8 @@ inside the app: download the zip and install it with the App Management app.
 Only apps you have access to are listed by DHIS2. Users without the `ALL` authority see a
 warning, because tools they cannot open appear as not installed.
 
-## Known limitations
-
-- Installed apps are matched to tools by display name. A tool installed at a release with a
-  different display name, such as a 0.x release from before the tools were renamed, shows as
-  not installed.
-- The index is rebuilt daily, so a new tool release can take up to a day to appear.
-- Tools cannot be installed from inside the app (see above).
+Known limitations are in the
+[user documentation](docs/user/tool-box.md#tool-box-limitations).
 
 ## Upgrading from 1.0.0 or earlier
 
@@ -40,8 +38,10 @@ to the old app URL stop working.
 
 ## Adding or moving a tool
 
-Edit [`tools.json`](tools.json). Each entry has the GitHub `repo` and the app's exact
-manifest `name` (that is how installed apps are matched). Pushing the change to `main`
+Edit [`tools.json`](tools.json). Each entry has the GitHub `repo` and the app's display
+`name`. Installed apps are matched on the app key, which is the repo name. The display name
+is the fallback for older releases whose key differs, so keep it equal to the manifest
+`name`. Pushing the change to `main`
 rebuilds the index. When the repositories move to another organisation, update the `repo`
 values here and `RELEASE_INDEX_URL` in `src/config.ts`.
 
@@ -53,7 +53,8 @@ branch `gh-pages`, folder `/`. The first index appears after the workflow has ru
 
 ## Development
 
-Requires Node 22 and pnpm 10 (`npm install -g pnpm@10`).
+Requires Node 22, pnpm 10 (`npm install -g pnpm@10`) and a DHIS2 instance to run against.
+Supported DHIS2 versions: 2.40 and later (`minDHIS2Version` in `d2.config.js`).
 
 ```
 pnpm install
@@ -79,7 +80,8 @@ Other scripts:
 
 | Command                                | Purpose                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------- |
-| `pnpm lint`                            | eslint and prettier                                                        |
+| `pnpm lint`                            | Lint and format check (Ultracite on Oxlint and Oxfmt)                      |
+| `pnpm format`                          | Format all files with Oxfmt                                                |
 | `pnpm typecheck`                       | TypeScript type-check                                                      |
 | `pnpm test`                            | Jest tests for the app                                                     |
 | `pnpm test:index`                      | Tests for the index script                                                 |

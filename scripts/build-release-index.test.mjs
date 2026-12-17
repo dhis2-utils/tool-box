@@ -25,21 +25,29 @@ const release = {
 }
 
 // Maps repo -> either a release object, or { status } for an error response.
-const mockFetch = (responses) => async (url, init) => {
+const mockFetch = (responses) => (url, init) => {
     const repo = url.match(/repos\/(.+)\/releases\/latest$/)[1]
     const response = responses[repo]
     if (response === undefined) {
-        return {
+        return Promise.resolve({
             ok: false,
             status: 404,
-            json: async () => ({ message: 'Not Found' }),
-        }
+            json: () => Promise.resolve({ message: 'Not Found' }),
+        })
     }
     if (response.status) {
-        return { ok: false, status: response.status, json: async () => ({}) }
+        return Promise.resolve({
+            ok: false,
+            status: response.status,
+            json: () => Promise.resolve({}),
+        })
     }
     mockFetch.lastInit = init
-    return { ok: true, status: 200, json: async () => response }
+    return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve(response),
+    })
 }
 
 test('stripV removes exactly one leading v, case-insensitively', () => {

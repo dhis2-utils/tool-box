@@ -249,9 +249,16 @@ def version_key(version):
     return [int(part) for part in re.findall(r"\d+", version or "")]
 
 
+def find_tool_app(tool, apps):
+    """The app the Toolbox matches to a tool: app key (the repo name) first, then name."""
+    key = tool["repo"].split("/")[-1]
+    by_key = next((app for app in apps if app["key"] == key), None)
+    return by_key or find_app(tool["name"], apps)
+
+
 def expected_row(tool, apps):
     """What the Toolbox should show for one tool, from the server's own state."""
-    app = find_app(tool["name"], apps)
+    app = find_tool_app(tool, apps)
     if tool["version"] is None:
         status = NO_RELEASE
     elif app is None:

@@ -5,3 +5,5 @@ docs
 build
 .d2
 src/locales
+.agents
+skills-lock.json

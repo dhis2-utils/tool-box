@@ -5,9 +5,9 @@ import App from './App'
 
 declare const global: { fetch: typeof fetch }
 
-it('mounts and starts loading', () => {
+test('mounts and starts loading', () => {
     global.fetch = jest.fn(
-        () => new Promise(() => undefined)
+        () => new Promise(() => {})
     ) as unknown as typeof fetch
     render(
         <Provider

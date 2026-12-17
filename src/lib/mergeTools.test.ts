@@ -1,5 +1,5 @@
 import { mergeTools } from './mergeTools'
-import { ReleaseIndex, ToolRelease } from '@/types'
+import type { ReleaseIndex, ToolRelease } from '@/types'
 
 const tool = (overrides: Partial<ToolRelease>): ToolRelease => ({
     repo: 'dhis2/tool-x',
@@ -20,7 +20,7 @@ const index = (tools: ToolRelease[]): ReleaseIndex => ({
 describe('mergeTools', () => {
     it('marks a tool up to date when the installed version equals the latest', () => {
         const rows = mergeTools(index([tool({})]), [
-            { name: 'Tool X', version: '1.2.0' },
+            { key: 'tool-x', name: 'Tool X', version: '1.2.0' },
         ])
         expect(rows[0]).toMatchObject({
             installedVersion: '1.2.0',
@@ -30,14 +30,14 @@ describe('mergeTools', () => {
 
     it('marks a tool up to date when installed is newer than the index', () => {
         const rows = mergeTools(index([tool({})]), [
-            { name: 'Tool X', version: '2.0.0' },
+            { key: 'tool-x', name: 'Tool X', version: '2.0.0' },
         ])
         expect(rows[0].status).toBe('up-to-date')
     })
 
     it('marks an update available when installed is older', () => {
         const rows = mergeTools(index([tool({})]), [
-            { name: 'Tool X', version: '1.1.9' },
+            { key: 'tool-x', name: 'Tool X', version: '1.1.9' },
         ])
         expect(rows[0]).toMatchObject({
             installedVersion: '1.1.9',
@@ -47,7 +47,7 @@ describe('mergeTools', () => {
 
     it('marks not installed when no app matches', () => {
         const rows = mergeTools(index([tool({})]), [
-            { name: 'Other', version: '1.0.0' },
+            { key: 'other', name: 'Other', version: '1.0.0' },
         ])
         expect(rows[0]).toMatchObject({
             installedVersion: null,
@@ -66,7 +66,7 @@ describe('mergeTools', () => {
                     release_url: null,
                 }),
             ]),
-            [{ name: 'Tool X', version: '0.9.0' }]
+            [{ key: 'tool-x', name: 'Tool X', version: '0.9.0' }]
         )
         expect(rows[0]).toMatchObject({
             installedVersion: '0.9.0',
@@ -84,9 +84,40 @@ describe('mergeTools', () => {
 
     it('matches installed apps case-insensitively', () => {
         const rows = mergeTools(index([tool({})]), [
-            { name: 'tool x', version: '1.2.0' },
+            { key: 'tool-x', name: 'tool x', version: '1.2.0' },
         ])
         expect(rows[0].status).toBe('up-to-date')
+    })
+
+    it('matches on the app key when the display name differs', () => {
+        const rows = mergeTools(index([tool({})]), [
+            { key: 'tool-x', name: 'Old Tool X name', version: '1.1.0' },
+        ])
+        expect(rows[0]).toMatchObject({
+            installedVersion: '1.1.0',
+            status: 'update-available',
+        })
+    })
+
+    it('falls back to the display name when no key matches', () => {
+        const rows = mergeTools(index([tool({})]), [
+            { key: 'Old-Tool-X', name: 'Tool X', version: '0.9.0' },
+        ])
+        expect(rows[0]).toMatchObject({
+            installedVersion: '0.9.0',
+            status: 'update-available',
+        })
+    })
+
+    it('prefers the app key over the display name', () => {
+        const rows = mergeTools(index([tool({})]), [
+            { key: 'something-else', name: 'Tool X', version: '0.1.0' },
+            { key: 'tool-x', name: 'Renamed', version: '1.2.0' },
+        ])
+        expect(rows[0]).toMatchObject({
+            installedVersion: '1.2.0',
+            status: 'up-to-date',
+        })
     })
 
     it('copies release fields onto the row', () => {

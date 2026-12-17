@@ -74,7 +74,11 @@ export const Toolbox = () => {
                     when: formatDateTime(index.data.generated_at),
                 })}
             </p>
-            {isIndexStale(index.data.generated_at, new Date()) && (
+            {/* Measured from when the index was fetched, which keeps render pure. */}
+            {isIndexStale(
+                index.data.generated_at,
+                new Date(index.dataUpdatedAt)
+            ) && (
                 <NoticeBox
                     warning
                     title={i18n.t('The tool index is out of date')}

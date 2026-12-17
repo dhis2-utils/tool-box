@@ -1,7 +1,12 @@
+> [!WARNING]
+> The suite changes and deletes data on the instance it runs against: it installs and
+> uninstalls apps, and creates and deletes a user role and a user. Run it only against a
+> throwaway instance that you can reset or recreate.
+
 # Browser tests
 
-**Use a disposable instance only.** The suite installs and uninstalls apps, and creates and
-deletes a user role and a user.
+To get a throwaway instance, see
+[DHIS2 in Docker](https://developers.dhis2.org/docs/tutorials/dhis2-docker/).
 
 `run.sh` follows the e2e contract in
 [reference-tool-conventions](https://github.com/dhis2-utils/reference-tool-conventions/blob/main/TESTING.md)
@@ -14,14 +19,14 @@ global shell's iframe.
 pip install -r e2e/requirements.txt && playwright install chromium
 pnpm build
 mkdir -p /tmp/out
-DHIS2_URL=http://dhis2-x:8080 DHIS2_USER=local_admin DHIS2_PASS=district \
-RESULTS_DIR=/tmp/out APP_ZIP=$PWD/build/bundle/tool-box-1.1.0.zip \
+DHIS2_URL=http://localhost:8080 DHIS2_USER=admin DHIS2_PASS=district \
+RESULTS_DIR=/tmp/out APP_ZIP=$PWD/build/bundle/tool-box-1.1.1.zip \
   e2e/run.sh
 ```
 
-`DHIS2_USER` must be a superuser (on the Sierra Leone demo databases, `local_admin`, not
-`admin`). Optional: `LABEL` (default: the server version) and `APP_KEY` (default: the key DHIS2
-reports for the installed zip). Results, screenshots included, go to `RESULTS_DIR`; the exit
+`DHIS2_USER` must be a user with the `ALL` authority. On some demo databases `admin` does not
+have it; use another user that does. Optional: `LABEL` (default: the server version) and
+`APP_KEY` (default: the key DHIS2 reports for the installed zip). Results, screenshots included, go to `RESULTS_DIR`; the exit
 code is 0 when every test passed, 1 when one failed and 2 when the suite could not run.
 
 ## What it does

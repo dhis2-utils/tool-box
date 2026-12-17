@@ -11,7 +11,9 @@ const config = {
     title: 'DHIS2 Admin Toolbox',
     description:
         'Lists the DHIS2 admin tools, their latest releases, and the versions installed on this instance',
-    author: 'HISP Centre, University of Oslo',
+    // App Management shows this as the author (reference-tool-conventions,
+    // NAMING.md, "Author and icon").
+    author: { name: 'HISP Centre - University of Oslo' },
     minDHIS2Version: '2.40',
 
     entryPoints: {

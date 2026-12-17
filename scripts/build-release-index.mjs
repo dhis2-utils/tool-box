@@ -77,6 +77,7 @@ export const buildIndex = async (
     // Sequential on purpose: eleven calls take a second or two, and it keeps
     // us clear of GitHub's secondary rate limits for concurrent requests.
     for (const tool of tools) {
+        // oxlint-disable-next-line no-await-in-loop -- sequential on purpose, see above
         const release = await fetchLatestRelease(tool.repo, {
             fetchImpl,
             token,

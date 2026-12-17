@@ -5,6 +5,8 @@ src/locales
 build
 
 # Local
+.claude/settings.local.json
+.claude/worktrees/
 .DS_Store
 .vscode
 /releases.json
