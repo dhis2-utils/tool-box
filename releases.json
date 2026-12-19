@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T08:59:38.717Z",
+  "generated_at": "2026-12-19T08:47:31.371Z",
   "tools": [
     {
       "repo": "dhis2-utils/tool-box",
@@ -31,11 +31,11 @@
     {
       "repo": "dhis2-utils/tool-dq-helper",
       "name": "Data Quality Configuration Tool",
-      "version": "1.1.0",
-      "tag": "v1.1.0",
-      "published_at": "2026-11-29T13:24:34Z",
-      "download_url": "https://github.com/dhis2-utils/tool-dq-helper/releases/download/v1.1.0/tool-dq-helper-1.1.0.zip",
-      "release_url": "https://github.com/dhis2-utils/tool-dq-helper/releases/tag/v1.1.0"
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "published_at": "2026-12-18T11:04:04Z",
+      "download_url": "https://github.com/dhis2-utils/tool-dq-helper/releases/download/v1.2.0/tool-dq-helper-1.2.0.zip",
+      "release_url": "https://github.com/dhis2-utils/tool-dq-helper/releases/tag/v1.2.0"
     },
     {
       "repo": "dhis2-utils/tool-group-set-manager",
